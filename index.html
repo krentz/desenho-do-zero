@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Você não precisa de dom para desenhar bem | Desenho do Zero</title>
+<meta name="description" content="Desenho é habilidade, não talento. Veja por onde começar, baixe grátis o guia 30 dias de prática e conheça o curso Desenhando sem Dom.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Você não precisa de dom para desenhar bem">
+<meta property="og:description" content="Guia grátis: 30 dias de prática, do primeiro traço à luz e sombra.">
+<meta property="og:image" content="https://krentz.github.io/desenho-do-zero/og.jpg">
+<meta property="og:url" content="https://krentz.github.io/desenho-do-zero/">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#FAF6F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E2A3A'/%3E%3Cpath d='M8 24l3-9 10-8 4 4-8 10z' fill='%23F2C14E'/%3E%3Cpath d='M8 24l3-9 6 6z' fill='%23EBD3B0'/%3E%3C/svg%3E">
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2105893744133810');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', {content_name: 'Desenhando sem Dom', content_category: 'presell'});
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2105893744133810&ev=PageView&noscript=1"></noscript>
+
+<style>
+  :root{
+    --ink:#1E2A3A; --muted:#5F6875; --accent:#E8833A; --accent-dark:#C96A24;
+    --paper:#FAF6F0; --card:#FFFFFF; --line:#E6DFD4; --soft:#FBE3D0;
+    --radius:14px; --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  header.top{padding:18px 0;border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:800;letter-spacing:.2px;text-decoration:none}
+  .brand svg{flex:none}
+  .tag{font-size:12.5px;color:var(--muted)}
+  .kicker{display:inline-block;font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-dark)}
+  .kicker::before{content:"";display:block;width:34px;height:4px;background:var(--accent);margin-bottom:10px;border-radius:2px}
+  h1{font-size:clamp(34px,6.4vw,56px);line-height:1.06;margin:14px 0 16px;letter-spacing:-.5px}
+  h2{font-size:clamp(26px,4.4vw,36px);line-height:1.15;margin:10px 0 14px;letter-spacing:-.3px}
+  h3{font-size:19px;margin:0 0 6px}
+  p{margin:0 0 14px}
+  .lead{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:36ch}
+  section{padding:64px 0}
+  .hero{padding:44px 0 56px}
+  .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .hero-art{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 40px -24px rgba(30,42,58,.35)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:17px 26px;border-radius:12px;border:0;cursor:pointer;box-shadow:0 10px 22px -12px rgba(201,106,36,.9);transition:transform .12s ease,background .12s ease}
+  .btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+  .btn:focus-visible,.link:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .btn.dark{background:var(--ink);box-shadow:none}
+  .btn.dark:hover{background:#0f1722}
+  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
+  .link{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .note{font-size:13.5px;color:var(--muted);margin-top:10px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--accent-dark);font-weight:800;margin-bottom:12px}
+  .card p{color:var(--muted);margin:0}
+  .course{background:var(--ink);color:#fff;border-radius:24px;padding:42px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+  .course .kicker{color:#F7B98A}
+  .course .kicker::before{background:#F7B98A}
+  .rating{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;font-size:15px;margin:4px 0 18px}
+  .stars{color:#F2C14E;letter-spacing:2px}
+  ul.check{list-style:none;padding:0;margin:0 0 6px}
+  ul.check li{position:relative;padding-left:32px;margin:0 0 12px}
+  ul.check li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+  .course .note{color:#C6CDD6}
+  .course-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px}
+  .course-box h3{font-size:22px}
+  .course-box p{color:#D7DCE3}
+  .guide{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+  .guide img{width:100%;max-width:360px;height:auto;border-radius:10px;box-shadow:0 22px 40px -22px rgba(30,42,58,.55);transform:rotate(-2deg);background:#fff}
+  .faq{max-width:760px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 20px;margin:0 0 12px}
+  summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;line-height:1;color:var(--accent-dark)}
+  details[open] summary::after{content:"\2013"}
+  details p{color:var(--muted);padding-bottom:16px;margin:0}
+  .final{text-align:center}
+  .final .lead{margin:0 auto 6px}
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:13.5px;color:var(--muted)}
+  footer p{max-width:78ch}
+  .sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;z-index:10}
+  .sticky .btn{width:100%;font-size:17px;padding:15px}
+  @media (max-width:860px){
+    section{padding:48px 0}
+    .hero .grid,.course,.guide{grid-template-columns:1fr}
+    .hero-art{padding:14px;max-width:420px}
+    .hero{padding:28px 0 40px}
+    .tag{font-size:11.5px;text-align:right;max-width:150px}
+    .cards{grid-template-columns:1fr}
+    .course{padding:28px 22px}
+    .guide img{max-width:250px;margin:0 auto;display:block}
+    .btn{width:100%}
+    .sticky.show{display:block}
+    body{padding-bottom:84px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Desenho do Zero, início">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1E2A3A"/><path d="M8 24l3-9 10-8 4 4-8 10z" fill="#F2C14E"/><path d="M8 24l3-9 6 6z" fill="#EBD3B0"/></svg>
+      Desenho do Zero
+    </a>
+    <span class="tag">Página independente · contém link de afiliado</span>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <span class="kicker">Para quem acha que não leva jeito</span>
+        <h1>Você não precisa de dom para desenhar bem.</h1>
+        <p class="lead">Desenho é habilidade, como andar de bicicleta. Quem desenha bem aprendeu os fundamentos certos, na ordem certa, e praticou.</p>
+        <div class="cta-row">
+          <a class="btn js-curso" href="https://go.hotmart.com/C108612208O" data-pos="hero">Conhecer o curso Desenhando sem Dom</a>
+          <a class="link" href="#guia">ou baixe grátis o guia de 30 dias</a>
+        </div>
+        <p class="note">O botão leva à página oficial do curso, na Hotmart.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 300" width="100%" role="img">
+          <g fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="40" y="110" width="120" height="120"/>
+            <path d="M40 110l52-50h120l-52 50M160 230l52-50V60"/>
+          </g>
+          <g fill="none" stroke="#8A93A0" stroke-width="1.6" stroke-dasharray="5 6">
+            <path d="M40 230l52-50h120M92 180V60"/>
+          </g>
+          <ellipse cx="320" cy="258" rx="80" ry="12" fill="#E9E2D6"/>
+          <circle cx="300" cy="170" r="76" fill="#fff" stroke="#1E2A3A" stroke-width="2.4"/>
+          <path d="M326 99a76 76 0 0 1 0 142a92 92 0 0 0 0-142z" fill="#C9CFD8"/>
+          <g transform="translate(170 270) rotate(-28)">
+            <rect x="0" y="-11" width="190" height="22" fill="#F2C14E" stroke="#1E2A3A" stroke-width="2"/>
+            <rect x="178" y="-11" width="12" height="22" fill="#C9CED6" stroke="#1E2A3A" stroke-width="2"/>
+            <rect x="190" y="-11" width="26" height="22" rx="4" fill="#E8A6A0" stroke="#1E2A3A" stroke-width="2"/>
+            <path d="M0-11L-40 0 0 11z" fill="#EBD3B0" stroke="#1E2A3A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M-28-4L-40 0-28 4z" fill="#1E2A3A"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <span class="kicker">O que trava a maioria</span>
+      <h2>Por que o seu desenho não evolui</h2>
+      <div class="cards">
+        <div class="card"><span class="num">1</span><h3>Você pula a base</h3><p>Quem aprende sozinho vai direto para o desenho pronto e pula forma, proporção, luz e sombra. Sem base, todo desenho parece "torto" e ninguém sabe dizer por quê.</p></div>
+        <div class="card"><span class="num">2</span><h3>Você desenha o que acha, não o que vê</h3><p>O cérebro simplifica tudo em símbolos: olho vira amêndoa, árvore vira pirulito. Treinar o olhar é metade do caminho.</p></div>
+        <div class="card"><span class="num">3</span><h3>Falta um caminho</h3><p>Vídeos soltos ensinam truques, não uma sequência. Sem ordem, você pratica muito e evolui pouco.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="course">
+        <div>
+          <span class="kicker">O curso que eu recomendo</span>
+          <h2>Desenhando sem Dom</h2>
+          <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 4,9 com 664 avaliações de alunos na Hotmart</div>
+          <ul class="check">
+            <li>14 módulos e mais de 255 aulas em vídeo, do esboço à pintura colorida</li>
+            <li>Assiste pelo celular, tablet ou computador, até offline, com legendas</li>
+            <li>Acompanhamento da equipe de suporte durante o curso</li>
+            <li>Certificado de conclusão</li>
+            <li>Garantia de 7 dias: se não gostar, pede o dinheiro de volta pela Hotmart</li>
+          </ul>
+        </div>
+        <div class="course-box">
+          <h3>Comece pelos fundamentos certos</h3>
+          <p>Em vez de pular de vídeo em vídeo, você segue uma sequência pensada para quem está começando do zero, até chegar ao desenho colorido.</p>
+          <a class="btn js-curso" href="https://go.hotmart.com/C108612208O" data-pos="curso">Ver o curso e as condições</a>
+          <p class="note">Avaliação conferida na Hotmart em novembro de 2026. Preço e formas de pagamento na página oficial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guia">
+    <div class="wrap guide">
+      <div><img src="guia-capa.jpg" width="520" height="735" alt="Capa do guia 30 dias de prática"></div>
+      <div>
+        <span class="kicker">Comece hoje, de graça</span>
+        <h2>Guia 30 dias de prática</h2>
+        <p class="lead">Um exercício de 15 minutos por dia, do primeiro traço ao desenho com luz e sombra.</p>
+        <ul class="check" style="margin-top:18px">
+          <li>30 exercícios em 4 semanas: traço, formas, proporção, luz e sombra</li>
+          <li>5 folhas de prática para imprimir</li>
+          <li>Um desenho de "antes e depois" para ver a sua evolução</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn dark js-guia" href="30-dias-de-pratica.pdf" download>Baixar o guia em PDF</a>
+        </div>
+        <p class="note">Grátis e sem cadastro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <span class="kicker">Dúvidas</span>
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Preciso ter algum talento para começar?</summary><p>Não. O guia e o curso partem do zero: primeiro o controle do traço, depois formas, proporção e luz e sombra. O que faz diferença é praticar um pouco todo dia.</p></details>
+      <details><summary>Que material eu preciso?</summary><p>Para o guia, lápis, papel e borracha. O curso também tem aulas de pintura colorida; a lista de materiais está na página oficial do curso.</p></details>
+      <details><summary>E se eu comprar e não gostar do curso?</summary><p>A compra é feita pela Hotmart e tem garantia de 7 dias. Dentro desse prazo, você pede o reembolso direto pela plataforma.</p></details>
+      <details><summary>Quem fez esta página?</summary><p>A página Desenho do Zero, que é independente do curso. O guia é um material próprio e gratuito. Os botões do curso usam link de afiliado: se você comprar por eles, eu recebo uma comissão, sem custo extra para você.</p></details>
+    </div>
+  </section>
+
+  <section class="final" style="padding-top:20px">
+    <div class="wrap">
+      <h2>Dom não é pré-requisito. Prática é.</h2>
+      <p class="lead">Escolha o seu primeiro passo: o guia grátis ou o curso completo.</p>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn js-curso" href="https://go.hotmart.com/C108612208O" data-pos="final">Conhecer o Desenhando sem Dom</a>
+        <a class="link js-guia" href="30-dias-de-pratica.pdf" download>Baixar o guia grátis</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="sticky" id="sticky">
+  <a class="btn js-curso" href="https://go.hotmart.com/C108612208O" data-pos="fixo">Conhecer o curso</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Desenho do Zero</strong> é uma página independente. Não é o site oficial do curso Desenhando sem Dom nem é feita pelo seu autor. Os links do curso são de afiliado.</p>
+    <p>Este site não faz parte do Facebook nem da Meta Platforms, Inc., e não é endossado por eles. Resultados dependem da dedicação e da prática de cada pessoa.</p>
+    <p><a href="privacidade.html">Política de privacidade</a> · © 2026 Desenho do Zero</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var BASE = 'https://go.hotmart.com/C108612208O';
+  var qs = new URLSearchParams(location.search);
+  var origem = qs.get('utm_content') || qs.get('utm_campaign') || qs.get('utm_source') || 'direto';
+  function linkCurso(pos){
+    var src = ('presell_' + origem + '_' + pos).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 60);
+    return BASE + '?src=' + encodeURIComponent(src);
+  }
+  function track(){ try { if (window.fbq) fbq.apply(null, arguments); } catch(e){} }
+
+  document.querySelectorAll('.js-curso').forEach(function(a){
+    a.href = linkCurso(a.getAttribute('data-pos') || 'x');
+    a.addEventListener('click', function(ev){
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) { track('trackCustom', 'CliqueCurso', {posicao: a.getAttribute('data-pos')}); return; }
+      ev.preventDefault();
+      track('trackCustom', 'CliqueCurso', {posicao: a.getAttribute('data-pos')});
+      var dest = a.href;
+      setTimeout(function(){ location.href = dest; }, 250);
+    });
+  });
+
+  document.querySelectorAll('.js-guia').forEach(function(a){
+    a.addEventListener('click', function(){ track('track', 'Lead', {content_name: 'Guia 30 dias de pratica'}); });
+  });
+
+  var marcou = false;
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var pct = (h.scrollTop + innerHeight) / h.scrollHeight;
+    if (!marcou && pct > 0.5) { marcou = true; track('trackCustom', 'Rolou50'); }
+    var sticky = document.getElementById('sticky');
+    if (sticky) sticky.classList.toggle('show', h.scrollTop > 600);
+  }, {passive: true});
+})();
+</script>
+</body>
+</html>
