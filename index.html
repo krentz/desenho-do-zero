@@ -261,16 +261,29 @@ fbq('track', 'ViewContent', {content_name: 'Desenhando sem Dom', content_categor
   }
   function track(){ try { if (window.fbq) fbq.apply(null, arguments); } catch(e){} }
 
+  // O clique no curso é o evento que a campanha otimiza. No celular, o envio
+  // pode se perder se a página troca rápido demais; por isso o evento sai já no
+  // toque (pointerdown) e a navegação espera 700 ms.
+  var cliqueEnviado = false;
+  function enviaClique(pos){
+    if (cliqueEnviado) return;
+    cliqueEnviado = true;
+    track('trackCustom', 'CliqueCurso', {posicao: pos});
+  }
   document.querySelectorAll('.js-curso').forEach(function(a){
-    a.href = linkCurso(a.getAttribute('data-pos') || 'x');
+    var pos = a.getAttribute('data-pos') || 'x';
+    a.href = linkCurso(pos);
+    a.addEventListener('pointerdown', function(){ enviaClique(pos); }, {passive: true});
     a.addEventListener('click', function(ev){
-      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) { track('trackCustom', 'CliqueCurso', {posicao: a.getAttribute('data-pos')}); return; }
+      enviaClique(pos);
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
       ev.preventDefault();
-      track('trackCustom', 'CliqueCurso', {posicao: a.getAttribute('data-pos')});
-      var dest = a.href;
-      setTimeout(function(){ location.href = dest; }, 250);
+      var dest = a.href, foi = false;
+      function ir(){ if (!foi) { foi = true; location.href = dest; } }
+      setTimeout(ir, 700);
     });
   });
+  window.addEventListener('pageshow', function(e){ if (e.persisted) cliqueEnviado = false; });
 
   document.querySelectorAll('.js-guia').forEach(function(a){
     a.addEventListener('click', function(){ track('track', 'Lead', {content_name: 'Guia 30 dias de pratica'}); });
