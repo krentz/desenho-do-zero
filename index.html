@@ -283,10 +283,26 @@ fbq('track', 'ViewContent', {content_name: 'Desenhando sem Dom', content_categor
       setTimeout(ir, 700);
     });
   });
-  window.addEventListener('pageshow', function(e){ if (e.persisted) cliqueEnviado = false; });
+  window.addEventListener('pageshow', function(e){ if (e.persisted) { cliqueEnviado = false; leadEnviado = false; } });
 
+  // Mesmo cuidado no guia: no navegador do Instagram/Facebook o PDF pode abrir
+  // na mesma aba. O Lead sai no toque e o download espera 500 ms.
+  var leadEnviado = false;
+  function enviaLead(){
+    if (leadEnviado) return;
+    leadEnviado = true;
+    track('track', 'Lead', {content_name: 'Guia 30 dias de pratica'});
+  }
   document.querySelectorAll('.js-guia').forEach(function(a){
-    a.addEventListener('click', function(){ track('track', 'Lead', {content_name: 'Guia 30 dias de pratica'}); });
+    var liberado = false;
+    a.addEventListener('pointerdown', function(){ enviaLead(); }, {passive: true});
+    a.addEventListener('click', function(ev){
+      if (liberado) { liberado = false; return; }
+      enviaLead();
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+      ev.preventDefault();
+      setTimeout(function(){ liberado = true; a.click(); }, 500);
+    });
   });
 
   var marcou = false;
