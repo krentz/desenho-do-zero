@@ -261,9 +261,9 @@ fbq('track', 'ViewContent', {content_name: 'Desenhando sem Dom', content_categor
   }
   function track(){ try { if (window.fbq) fbq.apply(null, arguments); } catch(e){} }
 
-  // O clique no curso é o evento que a campanha otimiza. No celular, o envio
-  // pode se perder se a página troca rápido demais; por isso o evento sai já no
-  // toque (pointerdown) e a navegação espera 700 ms.
+  // No celular, o envio pode se perder se a página troca rápido demais; por isso
+  // a navegação espera 700 ms. O evento sai só no clique completo: no toque
+  // (pointerdown) ele também disparava quando a pessoa só rolava a página.
   var cliqueEnviado = false;
   function enviaClique(pos){
     if (cliqueEnviado) return;
@@ -273,7 +273,6 @@ fbq('track', 'ViewContent', {content_name: 'Desenhando sem Dom', content_categor
   document.querySelectorAll('.js-curso').forEach(function(a){
     var pos = a.getAttribute('data-pos') || 'x';
     a.href = linkCurso(pos);
-    a.addEventListener('pointerdown', function(){ enviaClique(pos); }, {passive: true});
     a.addEventListener('click', function(ev){
       enviaClique(pos);
       if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
@@ -286,7 +285,7 @@ fbq('track', 'ViewContent', {content_name: 'Desenhando sem Dom', content_categor
   window.addEventListener('pageshow', function(e){ if (e.persisted) { cliqueEnviado = false; leadEnviado = false; } });
 
   // Mesmo cuidado no guia: no navegador do Instagram/Facebook o PDF pode abrir
-  // na mesma aba. O Lead sai no toque e o download espera 500 ms.
+  // na mesma aba. O Lead sai no clique e o download espera 500 ms.
   var leadEnviado = false;
   function enviaLead(){
     if (leadEnviado) return;
@@ -295,7 +294,6 @@ fbq('track', 'ViewContent', {content_name: 'Desenhando sem Dom', content_categor
   }
   document.querySelectorAll('.js-guia').forEach(function(a){
     var liberado = false;
-    a.addEventListener('pointerdown', function(){ enviaLead(); }, {passive: true});
     a.addEventListener('click', function(ev){
       if (liberado) { liberado = false; return; }
       enviaLead();
